@@ -230,7 +230,7 @@ t3_release_json="$(fetch_release 'pingdotgg/t3code')" \
 read_release "$t3_release_json"
 t3_tag="$release_tag"
 t3_version="$release_version"
-read_asset "$t3_release_json" '^T3-Code-.*-x86_64[.]AppImage$' 'T3 Code x86_64'
+read_asset "$t3_release_json" '^T3-Code-.*x86_64[.]AppImage$' 'T3 Code x86_64' false
 t3_url="$asset_url"
 download_and_hash "${tmp_dir}/t3code.AppImage"
 t3_hash="$asset_hash"
@@ -241,7 +241,7 @@ read_release "$t3_nightly_release_json" 'v' nightly
 t3_nightly_tag="$release_tag"
 t3_nightly_version="$release_version"
 read_asset "$t3_nightly_release_json" \
-  '^T3-Code-.*-x86_64[.]AppImage$' 'T3 Code nightly x86_64'
+  '^T3-Code-.*-x86_64[.]AppImage$' 'T3 Code nightly x86_64' false
 t3_nightly_url="$asset_url"
 download_and_hash "${tmp_dir}/t3code-nightly.AppImage"
 t3_nightly_hash="$asset_hash"
