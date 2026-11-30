@@ -2,16 +2,16 @@
   "helium": {
     "sources": {
       "aarch64-linux": {
-        "hash": "sha256-qaYnlaRaGSeO4s/CmjN4svo2nTyBh/of7OCYVXxYBJI=",
-        "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.4.1/helium-0.22.4.1-arm64.AppImage"
+        "hash": "sha256-RpWm+F7ZUi/hGpvtmKkd8Dn0uzLRE8YVyZLM4z+I5Eo=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-0.22.5.1-arm64.AppImage"
       },
       "x86_64-linux": {
-        "hash": "sha256-aJs8ayXmGSRpXDYOfhi4vgHlXBJ+nHQaCGMr9xibAYg=",
-        "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.4.1/helium-0.22.4.1-x86_64.AppImage"
+        "hash": "sha256-l1vGVHSlvx1BDDa50OkUEjy+ZgkwQ8Ho213IaNNiOVU=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-0.22.5.1-x86_64.AppImage"
       }
     },
-    "tag": "0.22.4.1",
-    "version": "0.22.4.1"
+    "tag": "0.22.5.1",
+    "version": "0.22.5.1"
   },
   "lmstudio": {
     "sources": {
@@ -26,21 +26,21 @@
   "t3code": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-ZrkVUVcd9tKbVctZApXt9BHP+WyVqP6z9Bw8pZXXIuI=",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.12/T3-Code-x86_64.AppImage"
+        "hash": "sha256-2sG76ek8Gl+wlCMyvvqZhZf2oIYjKod2bvXYI1pE9W0=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-x86_64.AppImage"
       }
     },
-    "tag": "v0.1.12",
-    "version": "0.1.12"
+    "tag": "v0.1.13",
+    "version": "0.1.13"
   },
   "t3code-nightly": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-ScVxQGUbI29gHovDNYqmXPjbRE9nCzjhnm/KNuCnvKA=",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13-nightly.20261125.5258/T3-Code-Nightly-x86_64.AppImage"
+        "hash": "sha256-B0zw3cnRuZwmorjPRZANhXLnbwFwvWa/aJqigmzMTlA=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261130.5508/T3-Code-Nightly-x86_64.AppImage"
       }
     },
-    "tag": "v0.1.13-nightly.20261125.5258",
-    "version": "0.1.13-nightly.20261125.5258"
+    "tag": "v0.1.14-nightly.20261130.5508",
+    "version": "0.1.14-nightly.20261130.5508"
   }
 }
