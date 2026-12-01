@@ -53,6 +53,7 @@
     claude-code
     codex
     opencode
+    opencode-desktop
     python3
     rustc
     cargo
