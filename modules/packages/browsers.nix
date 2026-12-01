@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
-let
-  helium = pkgs.callPackage ./helium.nix { };
-in
 {
   programs.firefox = {
     enable = true;
@@ -13,5 +10,6 @@ in
     };
   };
 
-  environment.systemPackages = [ helium ];
+  # Google Chrome provides WebSerial for the Vial web application.
+  environment.systemPackages = [ pkgs.google-chrome ];
 }

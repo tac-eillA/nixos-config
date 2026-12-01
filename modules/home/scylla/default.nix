@@ -2,11 +2,11 @@
 
 {
   imports = [
+    ./desktop.nix
     ./git.nix
-    ./gnome.nix
     ./ghostty.nix
+    ./hyprland.nix
     ./neovim.nix
-    ./appimages.nix
     ./tmux.nix
     ./zsh.nix
   ];

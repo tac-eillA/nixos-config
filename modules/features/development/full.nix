@@ -36,11 +36,8 @@
     unzip
     p7zip
     file
-    vim
     ghostty
-    kitty
     nixd
-    nil
 
     pciutils
     usbutils

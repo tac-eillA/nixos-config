@@ -22,3 +22,7 @@ prompts/
 
 # Local deployment and operations runbooks
 docs/
+
+# Nix build results
+/result
+/result-*

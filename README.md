@@ -5,58 +5,61 @@
 <h1 align="center">Scylla</h1>
 
 <p align="center">
-  A modular NixOS configuration for workstations and servers.
+  A NixOS configuration for workstations and Podman servers.
 </p>
 
 Scylla uses Nix flakes to define each host. The flake discovers each
-`hosts/<name>/configuration.nix` file. Each host selects one profile and owns
-its name, address, roles, firewall rules, hardware, and overrides. Shared
-modules are in `modules/`.
+`hosts/<name>/configuration.nix` file. Each host imports one profile and its
+hardware configuration. Shared modules are in `modules/`.
 
-> [!IMPORTANT]
-> This repository contains personal host configurations and encrypted secrets.
-> Use the share-safe host template for a new system. The template does not
-> contain SOPS secrets and is not a host output.
+## Profiles
+
+The workstation profile provides KDE Plasma and Hyprland with Noctalia Shell.
+SDDM starts KDE by default. Select Hyprland from the session menu when required.
+The shared wallpaper configures both desktops, both lock screens, and SDDM.
+
+Every workstation installs NVIDIA and AMD graphics support. This common
+configuration supports each workstation without a host-specific GPU option.
+The workstation profile also includes development tools, games, desktop
+applications, Home Manager, Flatpak, and Tailscale.
+
+The server profile provides OpenSSH, Tailscale, Podman, and Podman Compose.
+It declares no application containers or other workload roles. Add workloads
+to a separate configuration when required.
+
+## Hosts
+
+- `athena`: Framework laptop.
+- `artemis`: workstation.
+- `pythia`: remote KDE workstation with Sunshine.
+
+Pythia uses the common workstation profile. Its Sunshine module adds automatic
+login, remote-session locking, and Tailscale access. See its host README for
+connection instructions.
 
 ## Start here
 
 - [Install a new or existing host](INSTALLATION.md).
-- [Configure role-based hosts and services](ROLE-BASED-HOSTS.md).
-- [Configure the GNOME desktop](modules/home/scylla/gnome.nix).
-
-## Features
-
-- NixOS configurations for workstations and servers.
-- Manual host configuration in each host folder.
-- Workstation and server profiles with shared module imports.
-- GNOME with declarative desktop settings and keybindings.
-- SOPS and Age secret management for configured hosts.
-- Service roles for Authentik, DNS, Forgejo, Caddy proxying, and Vaultwarden.
-- Source-restricted firewall rules for server services and administration.
-
-![Scylla desktop with a browser, terminal, media player, and audio controls](img/readme/fullscreen_browser_cider_terminal.png)
-
-![Scylla desktop with a browser and the Zed editor](img/readme/fullscreen_browser_zed.png)
+- [Connect to Pythia](hosts/pythia/README.md).
 
 ## Repository map
 
 | Path | Content |
 | --- | --- |
 | `flake.nix` | Flake inputs and automatic host discovery |
-| `hosts/` | Manual host configuration and hardware files |
-| `templates/host/` | Share-safe host template |
+| `hosts/` | Host selection and generated hardware files |
+| `templates/host/` | Template for a new host |
 | `modules/core/` | Settings shared by every host |
-| `modules/profiles/` | Server and workstation composition |
-| `modules/features/` | Desktop, development, gaming, and system features |
-| `modules/networking/` | Source-restricted firewall policy |
+| `modules/profiles/` | Workstation and server composition |
+| `modules/desktop/` | Desktop sessions, graphics, and hardware support |
+| `modules/features/` | Development, gaming, Sunshine, and system features |
+| `modules/packages/` | Applications, browsers, and Flatpak packages |
 | `modules/home/scylla/` | Home Manager and desktop settings |
-| `modules/roles/` | Directory-based server workload roles |
-| `modules/secrets/` | SOPS declarations and Age settings |
-| `scripts/` | Installation and administration scripts |
+| `scripts/` | Installation script |
 
 ## Common operations
 
-Check every host without building it:
+Check every configured host without building it:
 
 ```console
 nix flake check --no-build --show-trace
@@ -74,22 +77,17 @@ Build the current host configuration for the next boot:
 sudo nixos-rebuild boot --flake ~/nixos-config#$(hostname)
 ```
 
-After the first configuration, open a new shell session. The configuration
-provides `update`, `rebuild`, `rebuild-boot`, and `garbage` aliases. The
-`update` alias updates `flake.lock`; it does not rebuild the system.
+Open a new shell after the first configuration. The configuration provides
+`update`, `rebuild`, `rebuild-boot`, and `garbage` aliases. The `update` alias
+updates `flake.lock`. It does not rebuild the system.
 
-## Secrets
+## GitHub authentication
 
-Scylla uses `sops-nix` with the Age key at:
+Authenticate GitHub CLI separately on each workstation:
 
-```text
-/var/lib/sops-nix/age-key.txt
+```console
+gh auth login
+gh auth setup-git
 ```
 
-Do not commit an unencrypted secret or an Age private key. Role modules declare
-their SOPS files and restart targets.
-
-## Desktop documentation
-
-The GNOME Home Manager module contains the desktop settings, wallpaper
-handling, and keybindings.
+The repository does not manage credentials or encrypted secrets.

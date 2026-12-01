@@ -47,7 +47,7 @@ in
       isNormalUser = true;
       description = cfg.fullName;
       home = homeDirectory;
-      extraGroups = [ "wheel" "networkmanager" "nordvpn" "netbird" ];
+      extraGroups = [ "wheel" "networkmanager" ];
       shell = pkgs.zsh;
     };
 

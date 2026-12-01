@@ -21,15 +21,20 @@ valid_hostname() {
 }
 
 printf 'NixOS configuration installer\n\n'
-printf '  1) Default (create a new host from the share-safe template)\n'
-printf '  2) Other (use an existing host configuration)\n\n'
+printf '  1) Create a new host\n'
+printf '  2) Use an existing host\n\n'
 read -r -p 'Select host type [1/2]: ' host_type
 
 case "${host_type,,}" in
-  1|default)
+  1|create|new)
     read -r -p 'Enter a hostname for this system: ' host
     valid_hostname "$host" \
-      || die "Hostname must be 1-63 lowercase letters, numbers, or hyphens, and cannot start or end with a hyphen."
+      || die "Hostname must use 1-63 lowercase letters, numbers, or hyphens."
+
+    read -r -p 'Select profile [workstation/server] [workstation]: ' profile
+    profile="${profile:-workstation}"
+    [[ "$profile" == "workstation" || "$profile" == "server" ]] \
+      || die "Choose workstation or server."
 
     destination="${hosts_dir}/${host}"
     [[ "$host" != "default" ]] || die '"default" is reserved for the template.'
@@ -38,18 +43,16 @@ case "${host_type,,}" in
       || die "Host template is missing: ${template_dir}/configuration.nix"
 
     require_command nixos-generate-config
-    require_command nano
     require_command sed
     require_command sudo
-
-    printf '\nWorkstation user defaults are kept in modules/profiles/workstation-user.nix.\n'
-    printf 'Nano will open so you can review the username, display name, home directory, and Git identity.\n'
-    read -r -p 'Press Enter to open the user configuration. '
-    nano "${repo_dir}/modules/profiles/workstation-user.nix"
 
     mkdir -- "$destination"
     cp -- "${template_dir}/configuration.nix" "${destination}/configuration.nix"
     sed -i "s/replace-me/${host}/" "${destination}/configuration.nix"
+    if [[ "$profile" == "server" ]]; then
+      sed -i 's/profiles\/workstation.nix/profiles\/server.nix/' \
+        "${destination}/configuration.nix"
+    fi
 
     printf '\nGenerating hardware configuration for %s...\n' "$host"
     if ! sudo nixos-generate-config --show-hardware-config \
@@ -61,13 +64,9 @@ case "${host_type,,}" in
       die "Hardware configuration generation failed."
     fi
 
-    printf 'Created host configuration in %s\n' "$destination"
-    printf '\nNano will open the host configuration now.\n'
-    printf 'Review the selected profile and add host-specific settings.\n'
-    read -r -p 'Press Enter to open the host configuration. '
-    nano "${destination}/configuration.nix"
+    printf 'Created %s host configuration in %s\n' "$profile" "$destination"
     ;;
-  2|other)
+  2|existing|other)
     read -r -p 'Enter the existing host configuration name: ' host
     valid_hostname "$host" \
       || die "Invalid host name: ${host}"
@@ -91,7 +90,7 @@ case "${host_type,,}" in
     fi
     ;;
   *)
-    die "Choose Default (1) or Other (2)."
+    die "Choose Create (1) or Existing (2)."
     ;;
 esac
 
@@ -117,5 +116,4 @@ sudo nixos-rebuild boot \
 
 printf '\nInstallation completed successfully.\n'
 printf 'The new configuration will be used on the next boot.\n'
-read -r -p 'Press Enter when you are ready to return to the shell, then reboot manually. '
-printf 'Run “sudo reboot” whenever you are ready.\n'
+printf 'Run "sudo reboot" when you are ready.\n'
