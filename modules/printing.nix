@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 
 {
   services.printing = {
@@ -14,6 +17,9 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+
+  # Avahi owns mDNS here; running resolved's mDNS responder too is unreliable.
+  services.resolved.settings.Resolve.MulticastDNS = false;
 
   services.ipp-usb.enable = true;
 

@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 
 {
-  imports = [ ./minimal.nix ];
+  imports = [ ./development.nix ];
 
   programs.nix-ld = {
     enable = true;
@@ -68,5 +71,15 @@
   xdg.terminal-exec = {
     enable = true;
     settings.default = [ "com.mitchellh.ghostty.desktop" ];
+  };
+
+  # Run AppImage bundles directly instead of requiring manual extraction.
+  boot.binfmt.registrations.appimage = {
+    wrapInterpreterInShell = false;
+    interpreter = "${pkgs.appimage-run}/bin/appimage-run";
+    recognitionType = "magic";
+    offset = 0;
+    mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
+    magicOrExtension = ''\x7fELF....AI\x02'';
   };
 }

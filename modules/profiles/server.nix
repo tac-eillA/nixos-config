@@ -1,11 +1,15 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 
 {
   imports = [
-    ../core
-    ../features/development/minimal.nix
-    ../features/tailscale.nix
+    ../core.nix
+    ../development.nix
   ];
+
+  services.tailscale.enable = true;
 
   virtualisation.podman = {
     enable = true;

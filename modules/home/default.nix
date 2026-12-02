@@ -1,19 +1,20 @@
-{ osConfig, ... }:
+{ ... }:
 
+let
+  user = import ../../lib/user.nix;
+in
 {
   imports = [
     ./desktop.nix
     ./git.nix
-    ./ghostty.nix
     ./hyprland.nix
     ./neovim.nix
-    ./tmux.nix
-    ./zsh.nix
+    ./shell.nix
   ];
 
   home = {
-    username = osConfig.scylla.user.name;
-    homeDirectory = osConfig.users.users.${osConfig.scylla.user.name}.home;
+    username = user.name;
+    homeDirectory = user.homeDirectory;
     stateVersion = "26.11";
     sessionVariables = {
       EDITOR = "nvim";

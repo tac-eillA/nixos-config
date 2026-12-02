@@ -1,7 +1,13 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 
 {
-  imports = [ ./git.nix ];
+  programs.git = {
+    enable = true;
+    package = pkgs.gitFull;
+  };
 
   environment.systemPackages = with pkgs; [
     gh

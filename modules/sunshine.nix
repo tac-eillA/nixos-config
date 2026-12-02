@@ -1,7 +1,11 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 
 let
-  userName = config.scylla.user.name;
+  user = import ../lib/user.nix;
   tailscaleInterface = config.services.tailscale.interfaceName;
   lockRemoteSession = pkgs.writeShellApplication {
     name = "lock-remote-session";
@@ -15,7 +19,7 @@ in
 {
   services.displayManager.autoLogin = {
     enable = true;
-    user = userName;
+    user = user.name;
   };
 
   services.sunshine = {
@@ -45,7 +49,7 @@ in
     settings.PermitRootLogin = "no";
   };
 
-  users.users.${userName}.extraGroups = [ "uinput" ];
+  users.users.${user.name}.extraGroups = [ "uinput" ];
 
   networking.firewall.interfaces.${tailscaleInterface} = {
     allowedTCPPorts = [
@@ -71,7 +75,7 @@ in
     AllowSuspendThenHibernate = false;
   };
 
-  home-manager.users.${userName} = {
+  home-manager.users.${user.name} = {
     systemd.user.services.remote-session-lock = {
       Unit = {
         Description = "Lock the automatic remote desktop session";

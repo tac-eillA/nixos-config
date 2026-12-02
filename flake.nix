@@ -47,14 +47,6 @@
     {
       nixosConfigurations = lib.genAttrs hostNames mkHost;
 
-      templates = rec {
-        default = host;
-        host = {
-          path = ./templates/host;
-          description = "A Scylla workstation or server configuration";
-        };
-      };
-
       formatter.${system} = (import nixpkgs {
         inherit system;
       }).nixpkgs-fmt;
