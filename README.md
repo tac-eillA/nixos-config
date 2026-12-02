@@ -1,95 +1,44 @@
-<p align="center">
-  <img src="img/readme/nixos-logo.png" alt="Scylla NixOS logo" width="180">
-</p>
+# Scylla
 
-<h1 align="center">Scylla</h1>
+NixOS workstations and Podman servers. Hosts are discovered from
+`hosts/<name>/configuration.nix`; each imports a profile, its hardware config,
+and a graphics module.
 
-<p align="center">
-  A modular NixOS configuration for workstations and servers.
-</p>
+## Hosts
 
-Scylla uses Nix flakes to define each host. The flake discovers each
-`hosts/<name>/configuration.nix` file. Each host selects one profile and owns
-its name, address, roles, firewall rules, hardware, and overrides. Shared
-modules are in `modules/`.
+| Host | Role | Graphics |
+| --- | --- | --- |
+| `athena` | Framework laptop | AMD |
+| `artemis` | Workstation | NVIDIA |
+| `pythia` | Remote KDE workstation (Sunshine) | AMD |
 
-> [!IMPORTANT]
-> This repository contains personal host configurations and encrypted secrets.
-> Use the share-safe host template for a new system. The template does not
-> contain SOPS secrets and is not a host output.
+## Profiles
 
-## Start here
+- `workstation`: KDE Plasma and Hyprland/Noctalia, development, games, Flatpak,
+  Tailscale.
+- `server`: OpenSSH, Tailscale, Podman. Not currently used by a host.
 
-- [Install a new or existing host](INSTALLATION.md).
-- [Configure role-based hosts and services](ROLE-BASED-HOSTS.md).
-- [Configure the GNOME desktop](modules/home/scylla/gnome.nix).
+## Add a host
 
-## Features
+1. Create `hosts/<name>/configuration.nix` importing a profile and a graphics
+   module.
+2. Generate the hardware file:
 
-- NixOS configurations for workstations and servers.
-- Manual host configuration in each host folder.
-- Workstation and server profiles with shared module imports.
-- GNOME with declarative desktop settings and keybindings.
-- SOPS and Age secret management for configured hosts.
-- Service roles for Authentik, DNS, Forgejo, Caddy proxying, and Vaultwarden.
-- Source-restricted firewall rules for server services and administration.
+   ```console
+   sudo nixos-generate-config --show-hardware-config > hosts/<name>/hardware-configuration.nix
+   ```
 
-![Scylla desktop with a browser, terminal, media player, and audio controls](img/readme/fullscreen_browser_cider_terminal.png)
+3. Install:
 
-![Scylla desktop with a browser and the Zed editor](img/readme/fullscreen_browser_zed.png)
+   ```console
+   sudo nixos-rebuild boot --install-bootloader --flake ~/nixos-config#<name>
+   ```
 
-## Repository map
-
-| Path | Content |
-| --- | --- |
-| `flake.nix` | Flake inputs and automatic host discovery |
-| `hosts/` | Manual host configuration and hardware files |
-| `templates/host/` | Share-safe host template |
-| `modules/core/` | Settings shared by every host |
-| `modules/profiles/` | Server and workstation composition |
-| `modules/features/` | Desktop, development, gaming, and system features |
-| `modules/networking/` | Source-restricted firewall policy |
-| `modules/home/scylla/` | Home Manager and desktop settings |
-| `modules/roles/` | Directory-based server workload roles |
-| `modules/secrets/` | SOPS declarations and Age settings |
-| `scripts/` | Installation and administration scripts |
-
-## Common operations
-
-Check every host without building it:
+## Commands
 
 ```console
-nix flake check --no-build --show-trace
-```
-
-Activate the current host configuration:
-
-```console
+nix flake check --no-build
 sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname)
-```
-
-Build the current host configuration for the next boot:
-
-```console
 sudo nixos-rebuild boot --flake ~/nixos-config#$(hostname)
+nix flake update
 ```
-
-After the first configuration, open a new shell session. The configuration
-provides `update`, `rebuild`, `rebuild-boot`, and `garbage` aliases. The
-`update` alias updates `flake.lock`; it does not rebuild the system.
-
-## Secrets
-
-Scylla uses `sops-nix` with the Age key at:
-
-```text
-/var/lib/sops-nix/age-key.txt
-```
-
-Do not commit an unencrypted secret or an Age private key. Role modules declare
-their SOPS files and restart targets.
-
-## Desktop documentation
-
-The GNOME Home Manager module contains the desktop settings, wallpaper
-handling, and keybindings.
