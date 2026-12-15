@@ -3,16 +3,12 @@
 {
   services.desktopManager.gnome.enable = true;
 
-  programs.thunar = {
-    enable = true;
-    plugins = [ pkgs.thunar-archive-plugin ];
-  };
+  xdg.mime.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
 
   services.gvfs = {
     enable = true;
     package = pkgs.gvfs;
   };
-  services.tumbler.enable = true;
 
   xdg.portal = {
     extraPortals = [ pkgs.xdg-desktop-portal-gnome pkgs.xdg-desktop-portal-gtk ];

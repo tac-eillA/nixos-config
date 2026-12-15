@@ -12,7 +12,7 @@ let
     (shortcut "browser" "Firefox" "<Super>b" "firefox")
     (shortcut "browser2" "Helium" "<Super><Shift>b" "helium")
     (shortcut "t3code" "T3 Code" "<Super><Shift>c" "t3code")
-    (shortcut "files" "Files" "<Super>e" "thunar")
+    (shortcut "files" "Files" "<Super>e" "nautilus --new-window")
     (shortcut "vicinae" "Vicinae" "<Super>space" "vicinae toggle")
     (shortcut "display-settings" "Display settings" "<Super><Shift>m" "gnome-control-center display")
     (shortcut "wallpaper-settings" "Wallpaper settings" "<Super><Shift>w" "gnome-control-center background")
@@ -128,7 +128,7 @@ in
         "com.mitchellh.ghostty.desktop"
         "dev.zed.Zed.desktop"
         "cider-2.desktop"
-        "thunar.desktop"
+        "org.gnome.Nautilus.desktop"
       ];
     };
 
