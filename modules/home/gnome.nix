@@ -19,7 +19,7 @@ let
     (shortcut "terminal" "Terminal" "<Super>Return" "ghostty")
     (shortcut "browser" "Firefox" "<Super>b" "firefox")
     (shortcut "browser2" "Helium" "<Super><Shift>b" "helium")
-    (shortcut "t3code" "T3 Code" "<Super><Shift>c" "t3code")
+    (shortcut "t3code" "T3 Code" "<Super><Shift>c" "t3code-nightly")
     (shortcut "files" "Files" "<Super>e" "nautilus --new-window")
     (shortcut "vicinae" "Vicinae" "<Super>space" "vicinae toggle")
     (shortcut "display-settings" "Display settings" "<Super><Shift>m" "gnome-control-center display")
@@ -128,7 +128,7 @@ in
       favorite-apps = [
         "firefox.desktop"
         "helium.desktop"
-        "t3code.desktop"
+        "t3code-nightly.desktop"
         "com.mitchellh.ghostty.desktop"
         "dev.zed.Zed.desktop"
         "cider-2.desktop"
