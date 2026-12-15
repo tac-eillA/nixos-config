@@ -1,22 +1,20 @@
 {
-  description = "Scylla — NixOS workstations and Podman servers";
+  description = "Scylla — reusable NixOS configurations for my hosts";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nix-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixos-hardware.url = "github:nixos/nixos-hardware";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
@@ -27,10 +25,16 @@
 
       mkHost =
         hostname:
+        let
+          pkgsStable = import inputs.nix-stable {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        in
         lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs;
+            inherit inputs pkgsStable;
           };
           modules = [ ./hosts/${hostname}/configuration.nix ];
         };
@@ -46,6 +50,14 @@
     in
     {
       nixosConfigurations = lib.genAttrs hostNames mkHost;
+
+      templates = rec {
+        default = host;
+        host = {
+          path = ./templates/host;
+          description = "A share-safe Scylla host configuration";
+        };
+      };
 
       formatter.${system} = (import nixpkgs {
         inherit system;

@@ -1,26 +1,53 @@
-{
-  pkgs,
-  ...
-}:
+{ inputs, lib, ... }:
 
 {
   imports = [
-    ../core.nix
-    ../development.nix
+    inputs.sops-nix.nixosModules.sops
+
+    ../core
+    ../features/development/minimal.nix
+    ../features/tailscale.nix
+    ../networking/exposure.nix
+    ../roles/authentik
+    ../roles/forgejo
+    ../roles/proxy
+    ../roles/technitium-dns
+    ../roles/vaultwarden
   ];
 
-  services.tailscale.enable = true;
+  networking = {
+    networkmanager.enable = lib.mkForce false;
+    useDHCP = lib.mkForce false;
+    useNetworkd = true;
+  };
 
-  virtualisation.podman = {
+  systemd.network = {
     enable = true;
-    defaultNetwork.settings.dns_enabled = true;
+
+    networks."10-uplink" = {
+      matchConfig.Name = "en*";
+      networkConfig.DHCP = "yes";
+    };
   };
 
   services.openssh = {
     enable = true;
-    openFirewall = true;
-    settings.PermitRootLogin = "no";
+    openFirewall = false;
   };
+  services.qemuGuest.enable = true;
 
-  environment.systemPackages = [ pkgs.podman-compose ];
+  scylla.network.exposures = lib.mkAfter [
+    {
+      name = "openssh-lan-only";
+      port = 22;
+      protocols = [ "tcp" ];
+      sources = [ "10.254.1.0/24" ];
+    }
+    {
+      name = "openssh-tailscale-only";
+      port = 22;
+      protocols = [ "tcp" ];
+      sources = [ "100.64.0.0/10" ];
+    }
+  ];
 }

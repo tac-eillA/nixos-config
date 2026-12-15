@@ -1,24 +1,24 @@
 # Pythia
 
-Pythia is a remote KDE workstation for the GMKtec EVO-X2.
+Pythia is a remote workstation for the GMKtec EVO-X2.
 
-## Hardware
+The host starts GNOME automatically. It locks the session after startup.
+Sunshine streams that session through Moonlight.
+T3 Code listens only on the Tailscale address.
 
-Generate `hardware-configuration.nix` on Pythia with `nixos-generate-config`.
-Do not copy a hardware file from another host.
+## Hardware setup
 
-## Remote desktop
+Replace `hardware-configuration.nix` with data from the EVO-X2 before deployment.
+The current file is a copy of the Athena hardware file.
 
-Set the primary user's password before the first reboot. Use the local console
-if this is a new account:
+Set the firmware UMA frame buffer to its smallest value.
+Use 512 MB when that value is available.
+The NixOS configuration gives TTM 100 GB of shared memory.
+This value requires the 128 GB EVO-X2 model.
 
-```console
-sudo passwd allison
-```
-
-Pythia starts KDE automatically and logs in the primary user.
-Sunshine captures the KDE session with KMS and encodes with VAAPI.
-Sunshine accepts connections only on the Tailscale interface.
+Use the factory power supply.
+Select the firmware performance mode when sustained cooling is available.
+Enable automatic startup after a power failure.
 
 ## First connection
 
@@ -29,9 +29,29 @@ sudo tailscale up
 ```
 
 Open `https://pythia:47990` from the tailnet.
-Create a Sunshine account.
+Create the first Sunshine account.
 Add `pythia` to Moonlight and complete pairing.
 
-## Scope
+Create a T3 Code pairing link:
 
-Pythia does not run LM Studio or T3 Code.
+```console
+t3 pair
+```
+
+Enter the link in the T3 Code desktop client.
+The direct endpoint uses `http://pythia:3773`.
+
+## GPU checks
+
+Run these checks after the first boot:
+
+```console
+uname -r
+rocminfo
+clinfo
+vainfo
+amd-smi metric
+```
+
+Open LM Studio and install its AMD ROCm runtime.
+Select that runtime before loading a model.
