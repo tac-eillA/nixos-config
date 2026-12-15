@@ -6,6 +6,14 @@ let
   wallpaperStatePath = "${stateDir}/wallpaper";
   wallpaperUri = "file://${wallpaperStatePath}";
 
+  # Use Blur My Shell's built-in preset so the extension owns the shader parameters.
+  liquidGlass = {
+    blur = true;
+    pipeline = "pipeline_liquid_glass";
+    pipeline-auto-mode = false;
+    override-background = true;
+  };
+
   shortcut = id: name: binding: command: { inherit id name binding command; };
   keybindings = [
     (shortcut "terminal" "Terminal" "<Super>Return" "ghostty")
@@ -127,6 +135,25 @@ in
         "org.gnome.Nautilus.desktop"
       ];
     };
+
+    "org/gnome/shell/extensions/blur-my-shell/panel" = liquidGlass // {
+      static-blur = true;
+    };
+    "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = liquidGlass // {
+      static-blur = true;
+    };
+    "org/gnome/shell/extensions/blur-my-shell/popup" = liquidGlass // {
+      static-blur = false;
+      blur-quick-settings = true;
+      blur-calendar = true;
+      blur-notifications = true;
+    };
+    "org/gnome/shell/extensions/blur-my-shell/overview" = {
+      blur = true;
+      pipeline = "pipeline_default";
+      pipeline-auto-mode = false;
+    };
+    "org/gnome/shell/extensions/blur-my-shell/applications".blur = false;
 
     # GNOME normally uses Super+1 through Super+9 to launch favorite apps.
     # Release Super+1 through Super+5 for workspace navigation.

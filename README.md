@@ -101,7 +101,7 @@ GNOME remembers the selection across rebuilds. Keep the selected file's name
 stable. New profiles start with `oilPainting.jpg`. You can also run
 `set-wallpaper FILE` to use an image outside the gallery.
 
-The two additional Monets are [Autumn on the Seine, Argenteuil](https://high.org/collection/autumn-on-the-seine-argenteuil/)
+The two additional Monets are [Autumn on the Seine, Argenteuil](https://commons.wikimedia.org/wiki/File:Autumn_on_the_Seine,_Argenteuil_by_Claude_Monet,_High_Museum_of_Art.jpg)
 and [Garden at Sainte-Adresse](https://commons.wikimedia.org/wiki/File:Garden_at_Sainte-Adresse_MET_DT48.jpg).
 
 ### Desktop app updates
