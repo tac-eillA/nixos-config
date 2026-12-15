@@ -23,16 +23,6 @@
     "tag": "0.23.1.1",
     "version": "0.23.1.1"
   },
-  "lmstudio": {
-    "sources": {
-      "x86_64-linux": {
-        "hash": "sha256-Dov7eO1sDRkP/rhXQR0Jr4Bm8ofZHP8EN8hrdBqUbvs=",
-        "url": "https://installers.lmstudio.ai/linux/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.AppImage"
-      }
-    },
-    "tag": "0.4.31-1",
-    "version": "0.4.31-1"
-  },
   "opencode-desktop": {
     "sources": {
       "x86_64-linux": {

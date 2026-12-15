@@ -6,6 +6,7 @@
     ./gnome.nix
     ./ghostty.nix
     ./neovim.nix
+    ./pi.nix
     ./update-apps.nix
     ./tmux.nix
     ./zsh.nix

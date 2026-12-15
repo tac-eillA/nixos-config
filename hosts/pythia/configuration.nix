@@ -6,7 +6,7 @@
     inputs.nixos-hardware.nixosModules.common-gpu-amd
     inputs.nixos-hardware.nixosModules.common-pc-ssd
     ../../modules/profiles/workstation.nix
-    ../../modules/development/lm-studio.nix
+    ../../modules/development/loom.nix
     ../../modules/development/remote.nix
   ];
 
