@@ -94,8 +94,15 @@ their SOPS files and restart targets.
 
 ## Desktop documentation
 
-The GNOME Home Manager module contains the desktop settings, wallpaper
-handling, and keybindings. Run `set-wallpaper FILE` to select a background.
+Press **Super + Shift + W** to pick a wallpaper in GNOME Appearance.
+Add JPEG, PNG, or WebP files directly to `img/wallpaper/`, run
+`git add img/wallpaper/<filename>`, and rebuild to include them in the picker.
+GNOME remembers the selection across rebuilds. Keep the selected file's name
+stable. New profiles start with `oilPainting.jpg`. You can also run
+`set-wallpaper FILE` to use an image outside the gallery.
+
+The two additional Monets are [Autumn on the Seine, Argenteuil](https://high.org/collection/autumn-on-the-seine-argenteuil/)
+and [Garden at Sainte-Adresse](https://commons.wikimedia.org/wiki/File:Garden_at_Sainte-Adresse_MET_DT48.jpg).
 
 ### Desktop app updates
 

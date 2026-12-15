@@ -108,8 +108,6 @@ in
     };
 
     "org/gnome/desktop/background" = {
-      picture-uri = wallpaperUri;
-      picture-uri-dark = wallpaperUri;
       picture-options = "zoom";
     };
 
@@ -173,6 +171,10 @@ in
 
   home.activation.seedWallpaper =
     lib.hm.dag.entryBetween [ "dconfSettings" ] [ "writeBoundary" ] ''
+      # Home Manager resets formerly managed keys during dconfSettings.
+      background=/org/gnome/desktop/background
+      light_uri="$(${pkgs.dconf}/bin/dconf read "$background/picture-uri")"
+      dark_uri="$(${pkgs.dconf}/bin/dconf read "$background/picture-uri-dark")"
       state_dir=${lib.escapeShellArg stateDir}
       wallpaper_link="$state_dir/wallpaper"
       # Preserve the previous selection on the first activation after the rename.
@@ -187,4 +189,22 @@ in
         fi
       fi
     '';
+
+  home.activation.restoreWallpaper = lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+    # Seed new profiles and restore the selection only if cleanup cleared it.
+    seed_uri() {
+      if [[ -z "$(${pkgs.dconf}/bin/dconf read "$1")" ]]; then
+        local -a session=()
+        if [[ ! -v DBUS_SESSION_BUS_ADDRESS ]]; then
+          session=(${pkgs.dbus}/bin/dbus-run-session
+            --dbus-daemon=${pkgs.dbus}/bin/dbus-daemon
+            --config-file=${pkgs.dbus}/share/dbus-1/session.conf --)
+        fi
+        run "''${session[@]}" ${pkgs.dconf}/bin/dconf write "$1" "$2"
+      fi
+    }
+    default_uri=${lib.escapeShellArg (toString (lib.hm.gvariant.mkString wallpaperUri))}
+    seed_uri "$background/picture-uri" "''${light_uri:-$default_uri}"
+    seed_uri "$background/picture-uri-dark" "''${dark_uri:-$default_uri}"
+  '';
 }
