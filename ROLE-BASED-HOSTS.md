@@ -8,15 +8,8 @@ every `hosts/<name>/configuration.nix` file automatically.
 Import one shared profile in each host configuration:
 
 ```nix
-{ ... }:
-
 {
-  imports = [
-    ./hardware-configuration.nix
-    ../../modules/profiles/workstation.nix
-  ];
-
-  networking.hostName = "athena";
+  imports = [ ../../modules/profiles/workstation.nix ];
 }
 ```
 
@@ -28,10 +21,10 @@ firewall, SOPS, and workload role modules.
 
 ## Configure the primary user
 
-Set workstation user defaults in `modules/profiles/workstation-user.nix`:
+Override the defaults from `modules/profiles/workstation-user.nix` in the host configuration:
 
 ```nix
-scylla.user = {
+local.user = {
   name = "user-name";
   fullName = "User Name";
   homeDirectory = null;
@@ -45,10 +38,9 @@ applicable host configuration.
 
 ## Configure a server
 
-Set the host name and address in the server configuration:
+Set the address in the server configuration:
 
 ```nix
-networking.hostName = "forgejo";
 systemd.network.networks."10-uplink".address = [ "10.254.1.213/24" ];
 ```
 
@@ -61,7 +53,7 @@ The server profile imports every role module. All roles are disabled by
 default. Enable and configure one role in the applicable host file:
 
 ```nix
-scylla.roles.forgejo = {
+local.roles.forgejo = {
   enable = true;
   domain = "git.example.com";
   listenAddress = "10.0.0.13";
@@ -78,7 +70,7 @@ Role settings control the workload listener. They do not open firewall ports.
 Declare each allowed listener in the same host file:
 
 ```nix
-scylla.network.exposures = [
+local.network.exposures = [
   {
     name = "forgejo";
     port = 3000;
@@ -88,11 +80,14 @@ scylla.network.exposures = [
 ];
 ```
 
-Each source can be an address or a network. An empty source list opens the port
-publicly. Each host must use unique exposure names.
+Use a unique name and specify either a nonempty list of source addresses or
+networks, or `public = true;` for unrestricted access. Omitting both fails
+evaluation. For a configurable listener, use the role port directly, e.g.
+`port = config.local.roles.forgejo.port;` in a module accepting `config`.
 
-The server profile declares LAN and Tailscale access to OpenSSH. DNS hosts
-declare TCP and UDP port 53 access for the LAN.
+The server profile declares LAN and Tailscale access to OpenSSH. The DNS profile
+imports the server profile and adds LAN access to TCP and UDP port 53 and
+Tailscale access to the dashboard on TCP port 5380.
 
 ## Publish a service
 
@@ -100,7 +95,7 @@ The proxy host is intended to run on a public VPS. Caddy terminates HTTPS there
 and reaches each standalone service host through Tailscale MagicDNS:
 
 ```nix
-scylla.roles.proxy = {
+local.roles.proxy = {
   enable = true;
   ingress = {
     "git.example.com" = "http://forgejo:3000";
@@ -148,8 +143,8 @@ Tailscale connection unless a separate TCP forwarding design is added.
 ## Add a host
 
 Create `hosts/<name>/configuration.nix` and its hardware file. Import one
-profile and set `networking.hostName`. The flake creates the host output from
-the directory name.
+profile. The flake imports the hardware file and uses the directory name
+for both the host output and `networking.hostName`.
 
 Replace all template disk labels before you install the host. The flake does
 not track a separate deployment state.

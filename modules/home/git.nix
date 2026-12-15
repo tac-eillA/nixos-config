@@ -13,12 +13,12 @@
     settings = {
       init.defaultBranch = "main";
       user =
-        lib.optionalAttrs (osConfig.scylla.user.git.name != null)
+        lib.optionalAttrs (osConfig.local.user.git.name != null)
           {
-            name = osConfig.scylla.user.git.name;
+            name = osConfig.local.user.git.name;
           }
-        // lib.optionalAttrs (osConfig.scylla.user.git.email != null) {
-          email = osConfig.scylla.user.git.email;
+        // lib.optionalAttrs (osConfig.local.user.git.email != null) {
+          email = osConfig.local.user.git.email;
         };
     };
   };

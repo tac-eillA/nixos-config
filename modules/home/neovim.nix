@@ -1,5 +1,8 @@
 { ... }:
 
+let
+  palette = import ./palette.nix;
+in
 {
   programs.neovim = {
     enable = true;
@@ -28,26 +31,26 @@
         set background=dark
         let g:colors_name = "oled"
 
-        highlight Normal guibg=#000000 guifg=#cdd6f4
-        highlight NormalNC guibg=#000000 guifg=#cdd6f4
-        highlight CursorLine guibg=#11111b
-        highlight LineNr guibg=#000000 guifg=#585b70
-        highlight CursorLineNr guibg=#11111b guifg=#f9e2af gui=bold
-        highlight SignColumn guibg=#000000
-        highlight Visual guibg=#45475a
-        highlight Search guibg=#f9e2af guifg=#000000
-        highlight IncSearch guibg=#fab387 guifg=#000000
-        highlight Comment guifg=#6c7086 gui=italic
-        highlight Constant guifg=#fab387
-        highlight String guifg=#a6e3a1
-        highlight Identifier guifg=#cdd6f4
-        highlight Function guifg=#89b4fa
-        highlight Statement guifg=#cba6f7
-        highlight Keyword guifg=#cba6f7
-        highlight Type guifg=#94e2d5
-        highlight PreProc guifg=#f5c2e7
-        highlight Special guifg=#f5c2e7
-        highlight Error guifg=#f38ba8 guibg=#000000
+        highlight Normal guibg=#${palette.base} guifg=#${palette.text}
+        highlight NormalNC guibg=#${palette.base} guifg=#${palette.text}
+        highlight CursorLine guibg=#${palette.mantle}
+        highlight LineNr guibg=#${palette.base} guifg=#${palette.overlay0}
+        highlight CursorLineNr guibg=#${palette.mantle} guifg=#${palette.yellow} gui=bold
+        highlight SignColumn guibg=#${palette.base}
+        highlight Visual guibg=#${palette.surface0}
+        highlight Search guibg=#${palette.yellow} guifg=#${palette.base}
+        highlight IncSearch guibg=#${palette.peach} guifg=#${palette.base}
+        highlight Comment guifg=#${palette.overlay1} gui=italic
+        highlight Constant guifg=#${palette.peach}
+        highlight String guifg=#${palette.green}
+        highlight Identifier guifg=#${palette.text}
+        highlight Function guifg=#${palette.blue}
+        highlight Statement guifg=#${palette.mauve}
+        highlight Keyword guifg=#${palette.mauve}
+        highlight Type guifg=#${palette.teal}
+        highlight PreProc guifg=#${palette.pink}
+        highlight Special guifg=#${palette.pink}
+        highlight Error guifg=#${palette.red} guibg=#${palette.base}
       ]])
 
       local map = vim.keymap.set

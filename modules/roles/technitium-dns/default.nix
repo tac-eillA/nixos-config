@@ -1,10 +1,10 @@
 { config, lib, ... }:
 
 let
-  cfg = config.scylla.roles.technitium-dns;
+  cfg = config.local.roles.technitium-dns;
 in
 {
-  options.scylla.roles.technitium-dns = {
+  options.local.roles.technitium-dns = {
     enable = lib.mkEnableOption "the Technitium DNS workload";
   };
 

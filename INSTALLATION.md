@@ -1,4 +1,4 @@
-# Install Scylla
+# Install a NixOS host
 
 This guide installs a new host or an existing host from this repository.
 
@@ -36,12 +36,9 @@ Use this procedure after you install NixOS and clone the repository.
 
 4. Enter the new host name.
 
-5. When Nano opens `modules/profiles/workstation-user.nix`, check the user
-   name, full name, home directory, and Git identity. Save the file and exit
-   Nano.
-
-6. When the installer opens the host configuration, check its profile. Add
-   host-specific settings before you continue.
+5. Review the profile in Nano. For a workstation, use the commented
+   `local.user` example to override the shared user and Git identity for this
+   host. Save the file and exit Nano.
 
 The installer performs these actions:
 
@@ -90,22 +87,16 @@ Use this procedure if you do not want to use the installer.
    cp templates/host/configuration.nix hosts/<host-name>/configuration.nix
    ```
 
-2. Import the hardware file and one profile. Set the host name:
+2. Select a profile in `configuration.nix`. The flake sets the hostname from
+   the directory name and automatically imports the hardware file.
 
    ```nix
-   { ... }:
-
    {
-     imports = [
-       ./hardware-configuration.nix
-       ../../modules/profiles/workstation.nix
-     ];
-
-     networking.hostName = "<host-name>";
+     imports = [ ../../modules/profiles/workstation.nix ];
    }
    ```
 
-   Import `server.nix` instead for a server.
+   Use `server.nix` for a server.
 
 3. Generate the hardware file:
 
@@ -114,8 +105,8 @@ Use this procedure if you do not want to use the installer.
      > hosts/<host-name>/hardware-configuration.nix
    ```
 
-4. Add host-specific settings to `configuration.nix`. The flake discovers the
-   host configuration automatically.
+4. Add host-specific settings to `configuration.nix`. Run `git add hosts/<host-name>`
+   so the Git-backed flake can see both files.
 
 ## Rebuild a host
 

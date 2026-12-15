@@ -1,16 +1,15 @@
 { config, lib, ... }:
 
 let
-  cfg = config.scylla.roles.vaultwarden;
+  cfg = config.local.roles.vaultwarden;
   secretsFile = config.sops.secrets."vaultwarden/env".path;
 in
 {
-  options.scylla.roles.vaultwarden = {
+  options.local.roles.vaultwarden = {
     enable = lib.mkEnableOption "the Vaultwarden workload";
 
     domain = lib.mkOption {
       type = lib.types.nonEmptyStr;
-      default = "vault.allie.sh";
       description = "Public Vaultwarden domain.";
     };
 
@@ -28,7 +27,6 @@ in
 
     oidcIssuer = lib.mkOption {
       type = lib.types.nonEmptyStr;
-      default = "https://auth.allie.sh/application/o/vaultwarden/";
       description = "OIDC issuer used for Vaultwarden SSO.";
     };
 
@@ -53,10 +51,7 @@ in
       }
     ];
 
-    sops.age = {
-      keyFile = "/var/lib/sops-nix/age-key.txt";
-      generateKey = false;
-    };
+    sops.age = import ../../secrets/runtime-age.nix;
 
     sops.secrets."vaultwarden/env" = {
       sopsFile = cfg.secretFile;

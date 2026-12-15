@@ -2,6 +2,7 @@
 
 {
   security.polkit.enable = true;
+  services.fwupd.enable = true;
   services.fprintd.enable = true;
   services.upower.enable = true;
 
@@ -10,8 +11,6 @@
   # access to /dev/i2c-* without requiring the desktop shell to run as root.
   hardware.i2c.enable = true;
 
-  hardware.logitech.wireless.enable = false;
-  programs.solaar.enable = false;
   hardware.keyboard.qmk.enable = true;
 
   hardware.bluetooth = {
@@ -23,7 +22,6 @@
   environment.systemPackages = with pkgs; [
     brightnessctl
     ddcutil
-    fwupd
     librepods
   ];
 }

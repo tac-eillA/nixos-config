@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 let
-  userName = config.scylla.user.name;
+  userName = config.local.user.name;
   homeDirectory = config.users.users.${userName}.home;
   tailscaleInterface = config.services.tailscale.interfaceName;
   # Use the same pinned AppImage package as the desktop application. The

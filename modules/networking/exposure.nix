@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  cfg = config.scylla.network.exposures;
+  cfg = config.local.network.exposures;
   firewallPolicy = import ./firewall-policy.nix { inherit lib; };
 
   exposureType = lib.types.submodule (
@@ -18,6 +18,15 @@ let
           description = "Listener port governed by this exposure.";
         };
 
+        public = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = ''
+            Whether the exposure is reachable from any source. Public exposures
+            must not declare sources.
+          '';
+        };
+
         protocols = lib.mkOption {
           type = lib.types.listOf (lib.types.enum [
             "tcp"
@@ -32,26 +41,20 @@ let
   );
 
   names = map (exposure: exposure.name) cfg;
-  emptyProtocolSets = map
-    (exposure: exposure.name)
-    (lib.filter (exposure: exposure.protocols == [ ]) cfg);
-  duplicateProtocolSets = map
-    (exposure: exposure.name)
-    (
-      lib.filter
-        (
-          exposure:
-          lib.length exposure.protocols
-          != lib.length (lib.unique exposure.protocols)
-        )
-        cfg
-    );
+  reject = message: predicate:
+    let
+      invalid = map (item: item.name) (lib.filter predicate cfg);
+    in
+    {
+      assertion = invalid == [ ];
+      message = message + ": " + lib.concatStringsSep ", " invalid;
+    };
 
   policies = map
     (
       exposure:
       {
-        inherit (exposure) sources;
+        inherit (exposure) public sources;
         tcpPorts = lib.optional
           (builtins.elem "tcp" exposure.protocols)
           exposure.port;
@@ -63,12 +66,13 @@ let
     cfg;
 in
 {
-  options.scylla.network.exposures = lib.mkOption {
+  options.local.network.exposures = lib.mkOption {
     type = lib.types.listOf exposureType;
     default = [ ];
     description = ''
-      Host firewall rules declared by the host configuration. An empty source
-      list opens the port publicly. Service roles own listener configuration.
+      Host firewall rules declared by the host configuration. Set public = true
+      to open ports to all sources; otherwise sources must be non-empty. Service
+      roles own listener configuration.
     '';
   };
 
@@ -79,18 +83,14 @@ in
           assertion = lib.length names == lib.length (lib.unique names);
           message = "Host exposure names must be unique.";
         }
-        {
-          assertion = emptyProtocolSets == [ ];
-          message =
-            "Host exposures require at least one transport protocol: "
-            + lib.concatStringsSep ", " emptyProtocolSets;
-        }
-        {
-          assertion = duplicateProtocolSets == [ ];
-          message =
-            "Host exposures cannot repeat transport protocols: "
-            + lib.concatStringsSep ", " duplicateProtocolSets;
-        }
+        (reject "Host exposures require at least one transport protocol"
+          (item: item.protocols == [ ]))
+        (reject "Host exposures cannot repeat transport protocols"
+          (item: item.protocols != lib.unique item.protocols))
+        (reject "Host exposures require sources unless public = true"
+          (item: !item.public && item.sources == [ ]))
+        (reject "Host public exposures must not declare sources"
+          (item: item.public && item.sources != [ ]))
       ];
     }
     (firewallPolicy.mkFirewallPolicies {

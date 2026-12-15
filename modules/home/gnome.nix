@@ -1,26 +1,50 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
-  wallpaper = ../../../img/wallpaper/oilPainting.jpg;
-  customKeybinding = name: binding: command: {
-    name = "Scylla ${name}";
-    inherit binding command;
-  };
-  customKeybindingPath = name:
-    "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-${name}/";
-  wallpaperSwitcher = pkgs.writeShellApplication {
-    name = "scylla-theme";
+  wallpaper = ../../img/wallpaper/oilPainting.jpg;
+  stateDir = "${config.xdg.stateHome}/set-wallpaper";
+  wallpaperStatePath = "${stateDir}/wallpaper";
+  wallpaperUri = "file://${wallpaperStatePath}";
+
+  shortcut = id: name: binding: command: { inherit id name binding command; };
+  keybindings = [
+    (shortcut "terminal" "Terminal" "<Super>Return" "ghostty")
+    (shortcut "browser" "Firefox" "<Super>b" "firefox")
+    (shortcut "browser2" "Helium" "<Super><Shift>b" "helium")
+    (shortcut "t3code" "T3 Code" "<Super><Shift>c" "t3code")
+    (shortcut "files" "Files" "<Super>e" "thunar")
+    (shortcut "vicinae" "Vicinae" "<Super>space" "vicinae toggle")
+    (shortcut "display-settings" "Display settings" "<Super><Shift>m" "gnome-control-center display")
+    (shortcut "wallpaper-settings" "Wallpaper settings" "<Super><Shift>w" "gnome-control-center background")
+    (shortcut "lock" "Lock session" "<Super>escape" "loginctl lock-session")
+    (shortcut "diagnostics" "Diagnostics" "<Super>d" "gnome-system-monitor")
+  ];
+
+  customKeybindingSettingsPath = id:
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-${id}";
+
+  customKeybindingSettings = lib.listToAttrs (
+    map (keybinding: {
+      name = customKeybindingSettingsPath keybinding.id;
+      value = {
+        inherit (keybinding) name binding command;
+      };
+    }) keybindings
+  );
+
+  setWallpaper = pkgs.writeShellApplication {
+    name = "set-wallpaper";
     runtimeInputs = with pkgs; [ coreutils glib libnotify ];
     text = ''
       if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
-        echo "usage: scylla-theme WALLPAPER" >&2
+        echo "usage: set-wallpaper WALLPAPER" >&2
         exit 2
       fi
 
-      selected="$(realpath "$1")"
-      state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/scylla-theme"
+      selected="$(realpath -- "$1")"
+      state_dir=${lib.escapeShellArg stateDir}
       mkdir -p "$state_dir"
-      ln -sfn "$selected" "$state_dir/wallpaper"
+      ln -sfn -- "$selected" "$state_dir/wallpaper"
       gsettings set org.gnome.desktop.background picture-uri "file://$selected"
       gsettings set org.gnome.desktop.background picture-uri-dark "file://$selected"
       gsettings set org.gnome.desktop.interface color-scheme prefer-dark
@@ -31,13 +55,10 @@ let
 in
 {
   home.packages = with pkgs; [
-    brightnessctl
     libnotify
     networkmanager
     networkmanagerapplet
-    pavucontrol
-    wallpaperSwitcher
-    ddcutil
+    setWallpaper
   ];
 
   home.pointerCursor = {
@@ -89,8 +110,8 @@ in
     };
 
     "org/gnome/desktop/background" = {
-      picture-uri = "file://${wallpaper}";
-      picture-uri-dark = "file://${wallpaper}";
+      picture-uri = wallpaperUri;
+      picture-uri-dark = wallpaperUri;
       picture-options = "zoom";
     };
 
@@ -99,13 +120,7 @@ in
     };
 
     "org/gnome/shell" = {
-      enabled-extensions = [
-        "appindicatorsupport@rgcjonas.gmail.com"
-        "clipboard-indicator@tudmotu.com"
-        "extension-list@tu.berry"
-        "nordvpnquicktoggle@wedaxi.com"
-        "tiling-assistant@leleat-on-github"
-      ];
+      enabled-extensions = map (extension: extension.extensionUuid) (import ../desktop/extensions.nix pkgs);
       favorite-apps = [
         "firefox.desktop"
         "helium.desktop"
@@ -154,47 +169,24 @@ in
     };
 
     "org/gnome/settings-daemon/plugins/media-keys" = {
-      custom-keybindings = map customKeybindingPath [
-        "terminal"
-        "browser"
-        "browser2"
-        "t3code"
-        "files"
-        "vicinae"
-        "display-settings"
-        "wallpaper-settings"
-        "lock"
-        "diagnostics"
-      ];
+      custom-keybindings = map (keybinding: "/${customKeybindingSettingsPath keybinding.id}/") keybindings;
     };
+  } // customKeybindingSettings;
 
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-terminal" =
-      customKeybinding "Terminal" "<Super>Return" "ghostty";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-browser" =
-      customKeybinding "Firefox" "<Super>b" "firefox";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-browser2" =
-      customKeybinding "Helium" "<Super><Shift>b" "helium";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-t3code" =
-      customKeybinding "T3 Code" "<Super><Shift>c" "t3code";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-files" =
-      customKeybinding "Files" "<Super>e" "thunar";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-vicinae" =
-      customKeybinding "Vicinae" "<Super>space" "vicinae toggle";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-display-settings" =
-      customKeybinding "Display settings" "<Super><Shift>m" "gnome-control-center display";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-wallpaper-settings" =
-      customKeybinding "Wallpaper settings" "<Super><Shift>w" "gnome-control-center background";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-lock" =
-      customKeybinding "Lock session" "<Super>escape" "loginctl lock-session";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/scylla-diagnostics" =
-      customKeybinding "Diagnostics" "<Super>d" "gnome-system-monitor";
-  };
+  home.activation.seedWallpaper =
+    lib.hm.dag.entryBetween [ "dconfSettings" ] [ "writeBoundary" ] ''
+      state_dir=${lib.escapeShellArg stateDir}
+      wallpaper_link="$state_dir/wallpaper"
+      # Preserve the previous selection on the first activation after the rename.
+      legacy_wallpaper=${lib.escapeShellArg "${config.xdg.stateHome}/scylla-theme/wallpaper"}
 
-  home.activation.seedDesktopTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/scylla-theme"
-    if [ ! -e "$state_dir/wallpaper" ]; then
-      $DRY_RUN_CMD ${pkgs.coreutils}/bin/mkdir -p "$state_dir"
-      $DRY_RUN_CMD ${pkgs.coreutils}/bin/ln -s "${wallpaper}" "$state_dir/wallpaper"
-    fi
-  '';
+      if [ ! -e "$wallpaper_link" ] && [ ! -L "$wallpaper_link" ]; then
+        run ${pkgs.coreutils}/bin/mkdir -p "$state_dir"
+        if [ -L "$legacy_wallpaper" ]; then
+          run ${pkgs.coreutils}/bin/mv -nT -- "$legacy_wallpaper" "$wallpaper_link"
+        else
+          run ${pkgs.coreutils}/bin/ln -s -- "${wallpaper}" "$wallpaper_link"
+        fi
+      fi
+    '';
 }

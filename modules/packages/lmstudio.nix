@@ -5,8 +5,8 @@
 }:
 
 let
-  appimageVersions = builtins.fromJSON (builtins.readFile ./appimage-versions.json);
-  release = appimageVersions.lmstudio;
+  appVersions = builtins.fromJSON (builtins.readFile ./app-versions.json);
+  release = appVersions.lmstudio;
   pname = "lmstudio";
   inherit (release) tag version;
 

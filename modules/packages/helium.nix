@@ -6,8 +6,8 @@
 }:
 
 let
-  appimageVersions = builtins.fromJSON (builtins.readFile ./appimage-versions.json);
-  release = appimageVersions.helium;
+  appVersions = builtins.fromJSON (builtins.readFile ./app-versions.json);
+  release = appVersions.helium;
   pname = "helium";
   inherit (release) tag version;
 

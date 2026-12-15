@@ -5,8 +5,7 @@
     inputs.sops-nix.nixosModules.sops
 
     ../core
-    ../features/development/minimal.nix
-    ../features/tailscale.nix
+    ../development/minimal.nix
     ../networking/exposure.nix
     ../roles/authentik
     ../roles/forgejo
@@ -16,7 +15,6 @@
   ];
 
   networking = {
-    networkmanager.enable = lib.mkForce false;
     useDHCP = lib.mkForce false;
     useNetworkd = true;
   };
@@ -36,7 +34,7 @@
   };
   services.qemuGuest.enable = true;
 
-  scylla.network.exposures = lib.mkAfter [
+  local.network.exposures = lib.mkAfter [
     {
       name = "openssh-lan-only";
       port = 22;

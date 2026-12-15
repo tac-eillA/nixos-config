@@ -1,18 +1,18 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.scylla.user;
+  cfg = config.local.user;
   homeDirectory =
     if cfg.homeDirectory == null
     then "/home/${cfg.name}"
     else cfg.homeDirectory;
 in
 {
-  options.scylla.user = {
+  options.local.user = {
     name = lib.mkOption {
       type = lib.types.str;
       default = "allison";
-      description = "Primary local user managed by the Scylla configuration.";
+      description = "Primary local user managed by this configuration.";
     };
 
     fullName = lib.mkOption {
@@ -47,10 +47,11 @@ in
       isNormalUser = true;
       description = cfg.fullName;
       home = homeDirectory;
-      extraGroups = [ "wheel" "networkmanager" "nordvpn" "netbird" ];
+      extraGroups = [ "wheel" "networkmanager" ]
+        ++ lib.optional config.services.nordvpn.enable config.services.nordvpn.group;
       shell = pkgs.zsh;
     };
 
-    home-manager.users.${cfg.name} = import ../home/scylla;
+    home-manager.users.${cfg.name} = import ../home;
   };
 }

@@ -2,12 +2,9 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
     inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
     ../../modules/profiles/workstation.nix
   ];
-
-  networking.hostName = "athena";
 
   # Ryzen AI 300 firmware does not describe every device dependency needed
   # during a system-wide power transition. Serializing device suspend/resume
@@ -15,9 +12,9 @@
   boot.kernelParams = [ "pm_async=off" ];
 
   # The Framework 13 has an AMD Strix integrated GPU.
-  scylla.desktop.video.gpu = "amd";
+  local.desktop.video.gpu = "amd";
 
-  home-manager.users.${config.scylla.user.name} = { lib, ... }: {
+  home-manager.users.${config.local.user.name} = { lib, ... }: {
       # Moonlight defaults system-key capture to off, which leaves Super/Alt
       # shortcuts with Athena's compositor instead of forwarding them to Pythia.
       # Update only this preference because the rest of this file contains

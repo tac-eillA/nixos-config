@@ -13,7 +13,6 @@ let
     gparted
     ffmpeg
     streamrip
-    kontainer
     nordvpn
   ];
 
@@ -24,6 +23,8 @@ let
 in
 {
   environment.systemPackages = unstablePackages ++ stablePackages ++ [
+    (pkgs.callPackage ./chatgpt.nix { })
+    (pkgs.callPackage ./opencode-desktop.nix { })
     t3code
     t3codeNightly
   ];

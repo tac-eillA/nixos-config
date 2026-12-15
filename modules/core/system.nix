@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  programs.zsh.enable = true;
+
   nix = {
     settings = {
       download-buffer-size = 200000000;

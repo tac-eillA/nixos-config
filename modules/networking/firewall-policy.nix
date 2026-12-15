@@ -3,12 +3,50 @@
 let
   sourceType = lib.types.strMatching "[0-9A-Fa-f:.]+(/[0-9]{1,3})?";
 
+  policyRules =
+    policy:
+    let
+      ipv4Sources = lib.filter
+        (source: !(lib.hasInfix ":" source))
+        policy.sources;
+      ipv6Sources = lib.filter
+        (source: lib.hasInfix ":" source)
+        policy.sources;
+
+      addressFamilies = [
+        {
+          addressFamily = "ip";
+          command = "iptables";
+          sources = ipv4Sources;
+        }
+        {
+          addressFamily = "ip6";
+          command = "ip6tables";
+          sources = ipv6Sources;
+        }
+      ];
+
+      transports = [
+        {
+          protocol = "tcp";
+          ports = policy.tcpPorts;
+        }
+        {
+          protocol = "udp";
+          ports = policy.udpPorts;
+        }
+      ];
+    in
+    lib.concatMap
+      (family: map (transport: family // transport) transports)
+      addressFamilies;
+
   renderIptablesRules =
     { command
     , ports
     , protocol
     , sources
-    ,
+    , ...
     }:
     lib.concatMapStrings
       (
@@ -28,11 +66,16 @@ let
     , ports
     , protocol
     , sources
-    ,
+    , ...
     }:
     lib.optionalString (sources != [ ] && ports != [ ]) ''
       ${addressFamily} saddr { ${lib.concatStringsSep ", " sources} } ${protocol} dport { ${lib.concatMapStringsSep ", " toString ports} } accept
     '';
+
+  renderPolicy =
+    render:
+    policy:
+    lib.concatMapStrings render (policyRules policy);
 in
 {
   sourcesOption = lib.mkOption {
@@ -43,8 +86,8 @@ in
       "fd00::/8"
     ];
     description = ''
-      Source addresses or CIDR networks allowed through the firewall. An empty
-      list represents an explicitly public exposure.
+      Source addresses or CIDR networks allowed through the firewall. Required
+      for non-public exposures; must be empty when public is true.
     '';
   };
 
@@ -54,80 +97,10 @@ in
     ,
     }:
     let
-      publicPolicies = lib.filter (policy: policy.sources == [ ]) policies;
-      restrictedPolicies = lib.filter (policy: policy.sources != [ ]) policies;
-
-      renderIptablesPolicy =
-        policy:
-        let
-          ipv4Sources = lib.filter
-            (source: !(lib.hasInfix ":" source))
-            policy.sources;
-          ipv6Sources = lib.filter
-            (source: lib.hasInfix ":" source)
-            policy.sources;
-        in
-        renderIptablesRules
-          {
-            command = "iptables";
-            ports = policy.tcpPorts;
-            protocol = "tcp";
-            sources = ipv4Sources;
-          }
-        + renderIptablesRules {
-          command = "iptables";
-          ports = policy.udpPorts;
-          protocol = "udp";
-          sources = ipv4Sources;
-        }
-        + renderIptablesRules {
-          command = "ip6tables";
-          ports = policy.tcpPorts;
-          protocol = "tcp";
-          sources = ipv6Sources;
-        }
-        + renderIptablesRules {
-          command = "ip6tables";
-          ports = policy.udpPorts;
-          protocol = "udp";
-          sources = ipv6Sources;
-        };
-
-      renderNftablesPolicy =
-        policy:
-        let
-          ipv4Sources = lib.filter
-            (source: !(lib.hasInfix ":" source))
-            policy.sources;
-          ipv6Sources = lib.filter
-            (source: lib.hasInfix ":" source)
-            policy.sources;
-        in
-        renderNftablesRules
-          {
-            addressFamily = "ip";
-            ports = policy.tcpPorts;
-            protocol = "tcp";
-            sources = ipv4Sources;
-          }
-        + renderNftablesRules {
-          addressFamily = "ip";
-          ports = policy.udpPorts;
-          protocol = "udp";
-          sources = ipv4Sources;
-        }
-        + renderNftablesRules {
-          addressFamily = "ip6";
-          ports = policy.tcpPorts;
-          protocol = "tcp";
-          sources = ipv6Sources;
-        }
-        + renderNftablesRules {
-          addressFamily = "ip6";
-          ports = policy.udpPorts;
-          protocol = "udp";
-          sources = ipv6Sources;
-        };
+      publicPolicies = lib.filter (policy: policy.public) policies;
+      restrictedPolicies = lib.filter (policy: !policy.public) policies;
+      renderIptablesPolicy = renderPolicy renderIptablesRules;
+      renderNftablesPolicy = renderPolicy renderNftablesRules;
     in
     {
       networking.firewall = {

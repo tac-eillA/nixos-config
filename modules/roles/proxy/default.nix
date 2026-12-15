@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.scylla.roles.proxy;
+  cfg = config.local.roles.proxy;
 in
 {
-  options.scylla.roles.proxy = {
+  options.local.roles.proxy = {
     enable = lib.mkEnableOption "the Caddy reverse proxy workload";
 
     ingress = lib.mkOption {

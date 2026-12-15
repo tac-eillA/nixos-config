@@ -1,12 +1,5 @@
-{ ... }:
-
 {
-  imports = [
-    ./hardware-configuration.nix
-    ../../modules/profiles/server.nix
-  ];
-
-  networking.hostName = "proxy";
+  imports = [ ../../modules/profiles/server.nix ];
 
   # VPS mock: regenerate hardware-configuration.nix for the actual provider
   # before deploying this host.
@@ -14,7 +7,7 @@
   # The upstream names below are resolved through Tailscale MagicDNS.
   # Every ingress key is a public HTTPS endpoint; remove administrative routes
   # or add an authentication layer before deployment if they should stay private.
-  scylla.roles.proxy = {
+  local.roles.proxy = {
     enable = true;
     installAdminPackages = true;
     ingress = {
@@ -26,12 +19,12 @@
     };
   };
 
-  scylla.network.exposures = [
+  local.network.exposures = [
     {
       name = "caddy-http";
       port = 80;
       protocols = [ "tcp" ];
-      sources = [ ];
+      public = true;
     }
     {
       name = "caddy-https";
@@ -40,7 +33,7 @@
         "tcp"
         "udp"
       ];
-      sources = [ ];
+      public = true;
     }
   ];
 }

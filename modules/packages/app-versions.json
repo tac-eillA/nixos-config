@@ -1,0 +1,66 @@
+{
+  "chatgpt": {
+    "sources": {
+      "x86_64-linux": {
+        "hash": "sha256-iQ31Tcs4WJBr051w4V3yrzG3XsDw2RPO3DUMtPT40+s=",
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb"
+      }
+    },
+    "tag": "26.1212.32238",
+    "version": "26.1212.32238"
+  },
+  "helium": {
+    "sources": {
+      "aarch64-linux": {
+        "hash": "sha256-0bmYfjVev31rRZOQcoL+tQ4E3SEJb5I1kR0zi1p+31g=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.1.1/helium-0.23.1.1-arm64.AppImage"
+      },
+      "x86_64-linux": {
+        "hash": "sha256-wnixBfFwhBQCVGAizUwTXXyxfsbfLhK9olcHcfwMsLY=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.1.1/helium-0.23.1.1-x86_64.AppImage"
+      }
+    },
+    "tag": "0.23.1.1",
+    "version": "0.23.1.1"
+  },
+  "lmstudio": {
+    "sources": {
+      "x86_64-linux": {
+        "hash": "sha256-Dov7eO1sDRkP/rhXQR0Jr4Bm8ofZHP8EN8hrdBqUbvs=",
+        "url": "https://installers.lmstudio.ai/linux/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.AppImage"
+      }
+    },
+    "tag": "0.4.31-1",
+    "version": "0.4.31-1"
+  },
+  "opencode-desktop": {
+    "sources": {
+      "x86_64-linux": {
+        "hash": "sha256-0ZTNazbMRf2BZ+AAr45EYqOnzjeT47M/2A8VSdwwL8Q=",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-desktop-linux-x86_64.AppImage"
+      }
+    },
+    "tag": "v2.5.1",
+    "version": "2.5.1"
+  },
+  "t3code": {
+    "sources": {
+      "x86_64-linux": {
+        "hash": "sha256-oqwwCLMzUkfsCX0+CdCMr0POcYf9QPRvkw8NTkMTyN4=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-x86_64.AppImage"
+      }
+    },
+    "tag": "v0.1.16",
+    "version": "0.1.16"
+  },
+  "t3code-nightly": {
+    "sources": {
+      "x86_64-linux": {
+        "hash": "sha256-3K9qJnYeKtRmrSosfBtO0m6B5G2xVgPRyTioOOGlYOg=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261215.6253/T3-Code-Nightly-x86_64.AppImage"
+      }
+    },
+    "tag": "v0.1.17-nightly.20261215.6253",
+    "version": "0.1.17-nightly.20261215.6253"
+  }
+}

@@ -1,10 +1,10 @@
 { config, lib, pkgs, pkgsStable, ... }:
 
 let
-  cfg = config.scylla.desktop.video;
+  cfg = config.local.desktop.video;
 in
 {
-  options.scylla.desktop.video.gpu = lib.mkOption {
+  options.local.desktop.video.gpu = lib.mkOption {
     type = lib.types.enum [ "generic" "amd" "nvidia" ];
     default = "generic";
     description = "GPU driver configuration for this host.";

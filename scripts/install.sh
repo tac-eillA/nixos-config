@@ -39,17 +39,10 @@ case "${host_type,,}" in
 
     require_command nixos-generate-config
     require_command nano
-    require_command sed
     require_command sudo
-
-    printf '\nWorkstation user defaults are kept in modules/profiles/workstation-user.nix.\n'
-    printf 'Nano will open so you can review the username, display name, home directory, and Git identity.\n'
-    read -r -p 'Press Enter to open the user configuration. '
-    nano "${repo_dir}/modules/profiles/workstation-user.nix"
 
     mkdir -- "$destination"
     cp -- "${template_dir}/configuration.nix" "${destination}/configuration.nix"
-    sed -i "s/replace-me/${host}/" "${destination}/configuration.nix"
 
     printf '\nGenerating hardware configuration for %s...\n' "$host"
     if ! sudo nixos-generate-config --show-hardware-config \
@@ -63,7 +56,7 @@ case "${host_type,,}" in
 
     printf 'Created host configuration in %s\n' "$destination"
     printf '\nNano will open the host configuration now.\n'
-    printf 'Review the selected profile and add host-specific settings.\n'
+    printf 'Review the profile and set local.user overrides here for this workstation.\n'
     read -r -p 'Press Enter to open the host configuration. '
     nano "${destination}/configuration.nix"
     ;;

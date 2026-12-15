@@ -1,11 +1,11 @@
 { config, ... }:
 
 let
-  username = config.scylla.user.name;
+  username = config.local.user.name;
   homeDirectory = config.users.users.${username}.home;
 in
 {
-  imports = [ ./runtime-age.nix ];
+  sops.age = import ./runtime-age.nix;
 
   # Keep the OAuth token in this SOPS-encrypted hosts.yml payload. Headless
   # workstation services can start before an autologin session has supplied a

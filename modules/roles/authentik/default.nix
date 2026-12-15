@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.scylla.roles.authentik;
+  cfg = config.local.roles.authentik;
   authentikContainers = [
     "podman-authentik-postgres.service"
     "podman-authentik-redis.service"
@@ -11,12 +11,11 @@ let
   authentikEnv = config.sops.secrets."authentik/env".path;
 in
 {
-  options.scylla.roles.authentik = {
+  options.local.roles.authentik = {
     enable = lib.mkEnableOption "the Authentik workload";
 
     domain = lib.mkOption {
       type = lib.types.nonEmptyStr;
-      default = "auth.allie.sh";
       description = "Public Authentik domain.";
     };
 
@@ -93,10 +92,7 @@ in
       }
     ];
 
-    sops.age = {
-      keyFile = "/var/lib/sops-nix/age-key.txt";
-      generateKey = false;
-    };
+    sops.age = import ../../secrets/runtime-age.nix;
 
     sops.secrets."authentik/env" = {
       sopsFile = cfg.secretFile;

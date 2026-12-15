@@ -3,7 +3,7 @@
 {
   hardware.amdgpu.opencl.enable = true;
 
-  users.users.${config.scylla.user.name}.extraGroups = [
+  users.users.${config.local.user.name}.extraGroups = [
     "render"
     "video"
   ];

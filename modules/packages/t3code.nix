@@ -8,13 +8,13 @@
 }:
 
 let
-  appimageVersions = builtins.fromJSON (builtins.readFile ./appimage-versions.json);
+  appVersions = builtins.fromJSON (builtins.readFile ./app-versions.json);
   # Keep upstream's shared application identity; only the Nix-facing names
   # differ so both channels can be installed at once.
   pname = if nightly then "t3code-nightly" else "t3code";
   cliName = if nightly then "t3-nightly" else "t3";
   desktopEntryName = "${pname}.desktop";
-  release = appimageVersions.${pname};
+  release = appVersions.${pname};
   source = release.sources."x86_64-linux";
   inherit (release) tag version;
 
@@ -68,7 +68,7 @@ symlinkJoin {
   # GNOME Keyring is the desktop keyring used by this workstation.
   # Select the GNOME Keyring backend explicitly so Clerk tokens use the
   # workstation's existing Secret Service rather than plaintext storage.
-  # Releases are pinned by update-appimages because the Nix store is immutable.
+  # Releases are pinned by update-apps because the Nix store is immutable.
   postBuild = ''
     wrapProgram "$out/bin/${pname}" \
       --set T3CODE_DISABLE_AUTO_UPDATE true \

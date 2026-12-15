@@ -1,19 +1,18 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.scylla.roles.forgejo;
+  cfg = config.local.roles.forgejo;
   forgejoCfg = config.services.forgejo;
   oidcClientSecretFile = config.sops.secrets."forgejo/authentik-client-secret".path;
   forgejoExe = lib.getExe forgejoCfg.package;
   psqlExe = "${config.services.postgresql.package}/bin/psql";
 in
 {
-  options.scylla.roles.forgejo = {
+  options.local.roles.forgejo = {
     enable = lib.mkEnableOption "the Forgejo workload";
 
     domain = lib.mkOption {
       type = lib.types.nonEmptyStr;
-      default = "git.allie.sh";
       description = "Public Forgejo domain.";
     };
 
@@ -43,7 +42,6 @@ in
 
     oidcDiscoveryUrl = lib.mkOption {
       type = lib.types.nonEmptyStr;
-      default = "https://auth.allie.sh/application/o/forgejo/.well-known/openid-configuration";
       description = "OIDC discovery URL.";
     };
 
@@ -67,15 +65,12 @@ in
         message = "The Forgejo role secret file does not exist.";
       }
       {
-        assertion = config.services.openssh.ports != [ ];
-        message = "The Forgejo role requires at least one OpenSSH port.";
+        assertion = config.services.openssh.enable && config.services.openssh.ports != [ ];
+        message = "The Forgejo role requires OpenSSH to be enabled with at least one port.";
       }
     ];
 
-    sops.age = {
-      keyFile = "/var/lib/sops-nix/age-key.txt";
-      generateKey = false;
-    };
+    sops.age = import ../../secrets/runtime-age.nix;
 
     sops.secrets."forgejo/authentik-client-secret" = {
       sopsFile = cfg.secretFile;
