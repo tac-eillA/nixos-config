@@ -32,8 +32,6 @@
       dates = "weekly";
       options = "--delete-older-than 14d";
     };
-
-    optimise.automatic = true;
   };
 
   nixpkgs.config.allowUnfree = true;

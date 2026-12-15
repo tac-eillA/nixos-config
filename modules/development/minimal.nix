@@ -8,10 +8,7 @@
 
   environment.systemPackages = with pkgs; [
     gh
-    bash
-    curl
     wget
-    which
     neovim
     openssl
     libargon2

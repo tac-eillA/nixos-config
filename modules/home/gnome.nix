@@ -56,8 +56,6 @@ in
 {
   home.packages = with pkgs; [
     libnotify
-    networkmanager
-    networkmanagerapplet
     setWallpaper
   ];
 
