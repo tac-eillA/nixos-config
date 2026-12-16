@@ -136,6 +136,8 @@ in
       ];
     };
 
+    "org/gnome/shell/extensions/caffeine".show-indicator = "always";
+
     "org/gnome/shell/extensions/blur-my-shell/panel" = liquidGlass // {
       static-blur = true;
     };

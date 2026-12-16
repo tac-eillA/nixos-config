@@ -2,6 +2,7 @@
 pkgs: with pkgs.gnomeExtensions; [
   appindicator
   blur-my-shell
+  caffeine
   clipboard-indicator
   extension-list
   nordvpn-quick-toggle
