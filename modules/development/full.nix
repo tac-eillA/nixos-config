@@ -6,12 +6,6 @@
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      stdenv.cc.cc
-      zlib
-      zstd
-      openssl
-      curl
-
       libX11
       libXcursor
       libXi
@@ -27,8 +21,6 @@
     ];
   };
 
-  security.rtkit.enable = true;
-
   environment.systemPackages = with pkgs; [
     fzf
     fd
@@ -36,9 +28,7 @@
     unzip
     p7zip
     file
-    vim
     ghostty
-    kitty
     nixd
     nil
 

@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  security.polkit.enable = true;
   services.fwupd.enable = true;
   services.fprintd.enable = true;
   services.upower.enable = true;
@@ -14,7 +13,6 @@
   hardware.keyboard.qmk.enable = true;
 
   hardware.bluetooth = {
-    enable = true;
     powerOnBoot = true;
     settings.General.Experimental = true;
   };

@@ -8,9 +8,6 @@ let
   # nixpkgs CLI package can lag behind the upstream AppImage release.
   t3Package = pkgs.callPackage ../packages/t3code.nix { };
   t3Executable = lib.getExe' t3Package "t3";
-  t3Cli = pkgs.writeShellScriptBin "t3" ''
-    exec ${t3Executable} "$@"
-  '';
   t3Server = pkgs.writeShellApplication {
     name = "t3code-server";
     runtimeInputs = [ config.services.tailscale.package ];
@@ -81,15 +78,11 @@ in
 
   users.users.${userName}.extraGroups = [ "uinput" ];
 
-  environment.systemPackages = [
-    t3Cli
-    pkgs.nodejs_24
-  ];
+  environment.systemPackages = [ pkgs.nodejs_24 ];
 
   networking.firewall.interfaces.${tailscaleInterface} = {
     allowedTCPPorts = [
       22
-      3773
       47984
       47989
       47990

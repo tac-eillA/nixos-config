@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./audio.nix
     ./fonts.nix
     ./gaming.nix
     ./gnome.nix
@@ -11,4 +10,11 @@
     ./printing.nix
     ./video.nix
   ];
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
 }

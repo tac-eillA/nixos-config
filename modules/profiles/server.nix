@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   imports = [
@@ -13,6 +13,8 @@
     ../roles/technitium-dns
     ../roles/vaultwarden
   ];
+
+  environment.systemPackages = with pkgs; [ gh neovim tmux ];
 
   networking = {
     useDHCP = lib.mkForce false;

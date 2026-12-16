@@ -27,14 +27,13 @@ Override the defaults from `modules/profiles/workstation-user.nix` in the host c
 local.user = {
   name = "user-name";
   fullName = "User Name";
-  homeDirectory = null;
   git.name = "Git Author";
   git.email = "user@example.com";
 };
 ```
 
-A null home directory uses `/home/<user-name>`. Add other accounts in the
-applicable host configuration.
+The home directory defaults to `/home/<user-name>`. Set `local.user.homeDirectory`
+to override it. Add other accounts in the applicable host configuration.
 
 ## Configure a server
 

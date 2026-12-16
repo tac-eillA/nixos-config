@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, osConfig, pkgs, ... }:
 
 let
   wallpaper = ../../img/wallpaper/oilPainting.jpg;
@@ -124,7 +124,10 @@ in
     };
 
     "org/gnome/shell" = {
-      enabled-extensions = map (extension: extension.extensionUuid) (import ../desktop/extensions.nix pkgs);
+      enabled-extensions = map (extension: extension.extensionUuid) (import ../desktop/extensions.nix {
+        inherit pkgs;
+        config = osConfig;
+      });
       favorite-apps = [
         "firefox.desktop"
         "helium.desktop"

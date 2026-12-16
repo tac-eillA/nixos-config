@@ -2,10 +2,6 @@
 
 let
   cfg = config.local.user;
-  homeDirectory =
-    if cfg.homeDirectory == null
-    then "/home/${cfg.name}"
-    else cfg.homeDirectory;
 in
 {
   options.local.user = {
@@ -22,9 +18,9 @@ in
     };
 
     homeDirectory = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = "Primary user's home directory; null uses /home/<name>.";
+      type = lib.types.str;
+      default = "/home/${cfg.name}";
+      description = "Primary user's home directory.";
     };
 
     git = {
@@ -46,7 +42,7 @@ in
     users.users.${cfg.name} = {
       isNormalUser = true;
       description = cfg.fullName;
-      home = homeDirectory;
+      home = cfg.homeDirectory;
       extraGroups = [ "wheel" "networkmanager" ]
         ++ lib.optional config.services.nordvpn.enable config.services.nordvpn.group;
       shell = pkgs.zsh;

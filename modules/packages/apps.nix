@@ -13,7 +13,6 @@ let
     gparted
     ffmpeg
     streamrip
-    nordvpn
   ];
 
   stablePackages = with pkgsStable; [
@@ -22,7 +21,17 @@ let
   ];
 in
 {
+  programs.firefox = {
+    enable = true;
+
+    preferences = {
+      "browser.tabs.unloadOnLowMemory" = true;
+      "dom.ipc.processCount" = 6;
+    };
+  };
+
   environment.systemPackages = unstablePackages ++ stablePackages ++ [
+    (pkgs.callPackage ./helium.nix { })
     (pkgs.callPackage ./chatgpt.nix { })
     (pkgs.callPackage ./opencode-desktop.nix { })
     t3code

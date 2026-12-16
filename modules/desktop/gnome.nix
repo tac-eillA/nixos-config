@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   directory = ../../img/wallpaper;
@@ -58,11 +58,9 @@ in
   environment.systemPackages = with pkgs; [
     backgrounds
     gallery
-    # PaperWM remains available for manual selection.
-    gnomeExtensions.paperwm
     imv
     xarchiver
-  ] ++ import ./extensions.nix pkgs;
+  ] ++ import ./extensions.nix { inherit config pkgs; };
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";

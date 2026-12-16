@@ -6,6 +6,8 @@
     ../../modules/profiles/workstation.nix
   ];
 
+  services.nordvpn.enable = true;
+
   # Ryzen AI 300 firmware does not describe every device dependency needed
   # during a system-wide power transition. Serializing device suspend/resume
   # avoids intermittent input/USB/GPU resume hangs on this platform.

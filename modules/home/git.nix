@@ -1,4 +1,4 @@
-{ lib, osConfig, pkgs, ... }:
+{ lib, osConfig, ... }:
 
 {
   programs.gh = {
@@ -8,7 +8,7 @@
 
   programs.git = {
     enable = true;
-    package = pkgs.gitFull;
+    package = null; # NixOS provides gitFull system-wide.
     lfs.enable = true;
     settings = {
       init.defaultBranch = "main";

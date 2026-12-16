@@ -9,7 +9,6 @@
 
   # Keep the login keyring available. PAM unlocks it with the GDM password, and NetworkManager can then
   # retrieve user-scoped Wi-Fi secrets after the session starts.
-  services.gnome.gnome-keyring.enable = true;
   security.pam.services.gdm = {
     fprintAuth = false;
     enableGnomeKeyring = true;
@@ -40,8 +39,5 @@
     pkgs.bibata-cursors
   ];
 
-  xdg.portal.enable = true;
   xdg.portal.xdgOpenUsePortal = true;
-
-  services.power-profiles-daemon.enable = true;
 }

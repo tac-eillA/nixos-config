@@ -22,11 +22,7 @@
     dns = "systemd-resolved";
   };
 
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 50;
-  };
+  zramSwap.enable = true;
 
   systemd.oomd = {
     enable = true;
