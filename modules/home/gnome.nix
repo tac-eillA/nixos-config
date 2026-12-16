@@ -141,6 +141,8 @@ in
 
     "org/gnome/shell/extensions/caffeine".show-indicator = "always";
 
+    # Keep blur active when GNOME switches to Power Saver.
+    "org/gnome/shell/extensions/blur-my-shell".power-saver = false;
     "org/gnome/shell/extensions/blur-my-shell/panel" = liquidGlass // {
       static-blur = true;
     };
