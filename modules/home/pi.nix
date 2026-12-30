@@ -1,12 +1,13 @@
 { lib, osConfig, pkgs, ... }:
 
 let
-  inherit (import ../development/loom-models.nix) models context maxTokens;
+  inherit (import ../development/local-models.nix) models tailnetUrl;
+  isPythia = osConfig.networking.hostName == "pythia";
   endpoint =
-    if osConfig.networking.hostName == "pythia"
+    if isPythia
     then "http://127.0.0.1"
-    else "https://pythia.snow-scylla.ts.net";
-  provider = name: model: lib.nameValuePair "loom-${name}" {
+    else tailnetUrl;
+  provider = _: model: {
     api = "openai-completions";
     baseUrl = "${endpoint}:${toString model.port}/v1";
     apiKey = "local";
@@ -15,12 +16,9 @@ let
       supportsDeveloperRole = false;
       maxTokensField = "max_tokens";
     };
-    models = [{
-      inherit (model) id;
-      inherit maxTokens;
-      contextWindow = context;
-      samplingParams.chat_template_kwargs.enable_thinking = false;
-    }];
+    models = [ (model.pi // {
+      inherit (model) id contextWindow maxTokens;
+    }) ];
   };
 in
 {
@@ -34,7 +32,7 @@ in
       pkgs.libnotify
     ];
 
-    models.providers = lib.mapAttrs' provider models;
+    models.providers = lib.mapAttrs provider models;
 
     settings = {
       theme = "system";
@@ -44,6 +42,8 @@ in
         "npm:pi-subagents@0.90.0"
         "npm:pi-powerline-footer@0.22.0"
       ];
+      defaultProvider = "loom-qwen";
+      defaultModel = models.loom-qwen.id;
     };
   };
 }
