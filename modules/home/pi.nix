@@ -4,6 +4,18 @@ let
   inherit (import ../development/local-models.nix) models imageModels tailnetUrl;
   image = imageModels.qwen-image;
   agentDir = config.programs.pi-coding-agent.configDir;
+  lspServer = server: server // {
+    include = map (ext: "**/*${ext}") (builtins.attrNames server.languageIdByExtension);
+  };
+  mergeSettings = file: settings: jqOperation:
+    lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs jqOperation;
+      format = "json";
+      empty = "{}";
+      mode = "600";
+      path = "${agentDir}/${file}";
+      staticSettings = (pkgs.formats.json { }).generate file settings;
+    };
   isPythia = osConfig.networking.hostName == "pythia";
   endpoint =
     if isPythia
@@ -43,6 +55,11 @@ in
         "npm:pi-desktop-notifications@0.1.1"
         "npm:pi-subagents@0.90.0"
         "npm:pi-powerline-footer@0.22.0"
+        "npm:pi-lsp@0.1.9"
+        "npm:pi-hashline-edit@0.9.0"
+        "npm:pi-context-view@0.10.0"
+        "npm:pi-web-access@0.49.0"
+        "npm:@narumitw/pi-plan-mode@0.66.3"
       ];
       defaultProvider = "loom-qwen";
       defaultModel = models.loom-qwen.id;
@@ -101,4 +118,49 @@ in
       });
     }
   '';
+
+  home.file."${agentDir}/lsp.json".text = builtins.toJSON {
+    version = 1;
+    servers = [
+      (lspServer {
+        id = "nil";
+        bin = lib.getExe pkgs.nil;
+        rootMarkers = [ "flake.nix" ".git" ];
+        languageIdByExtension.".nix" = "nix";
+        diagnosticsWaitMs = 500;
+      })
+      (lspServer {
+        id = "rust-analyzer";
+        bin = lib.getExe pkgs.rust-analyzer;
+        rootMarkers = [ "Cargo.toml" "rust-project.json" ];
+        languageIdByExtension.".rs" = "rust";
+        # Cold Cargo workspaces can miss pi-lsp's default 1.5 s window.
+        diagnosticsWaitMs = 3000;
+      })
+      (lspServer {
+        id = "clangd";
+        bin = lib.getExe' pkgs.clang-tools "clangd";
+        rootMarkers = [ "compile_commands.json" "compile_flags.txt" ".clangd" "CMakeLists.txt" ".git" ];
+        languageIdByExtension = {
+          ".c" = "c";
+          ".h" = "c";
+          ".cc" = "cpp";
+          ".cpp" = "cpp";
+          ".cxx" = "cpp";
+          ".hh" = "cpp";
+          ".hpp" = "cpp";
+          ".hxx" = "cpp";
+        };
+      })
+    ];
+  };
+
+  home.activation.piExtensionSettings = lib.hm.dag.entryAfter [ "piCodingAgentMutableSettings" ] (
+    # mutableSettings retains removed packages. Retire only the previous managed pin.
+    mergeSettings "settings.json" { } ''$dynamic | .packages -= ["npm:pi-lsp-lite@0.5.1"]''
+    + mergeSettings "pi-plan-mode.json" {
+      # Hashline replaces the built-in read tool, so Plan needs explicit opt-in.
+      defaultPlanTools = [ "read" "bash" ];
+    } "$dynamic * $static"
+  );
 }
