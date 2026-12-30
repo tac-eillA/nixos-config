@@ -2,55 +2,55 @@
   "chatgpt": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-iQ31Tcs4WJBr051w4V3yrzG3XsDw2RPO3DUMtPT40+s=",
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb"
+        "hash": "sha256-G1G9SEyiwUj9e+4fECVNzpV1DcjIhT1uiqnBAHK26Qs=",
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.102019_amd64.deb"
       }
     },
-    "tag": "26.1212.32238",
-    "version": "26.1212.32238"
+    "tag": "26.1218.102019",
+    "version": "26.1218.102019"
   },
   "helium": {
     "sources": {
       "aarch64-linux": {
-        "hash": "sha256-0bmYfjVev31rRZOQcoL+tQ4E3SEJb5I1kR0zi1p+31g=",
-        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.1.1/helium-0.23.1.1-arm64.AppImage"
+        "hash": "sha256-IO5+V09eT4ykdfItMvtc75wxNsUTK6NvCVQ8AEFW2bQ=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64.AppImage"
       },
       "x86_64-linux": {
-        "hash": "sha256-wnixBfFwhBQCVGAizUwTXXyxfsbfLhK9olcHcfwMsLY=",
-        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.1.1/helium-0.23.1.1-x86_64.AppImage"
+        "hash": "sha256-6ZR36v3U5pecXNxpZRzKapBGi9h7g8PgeKO6KVoDaZs=",
+        "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64.AppImage"
       }
     },
-    "tag": "0.23.1.1",
-    "version": "0.23.1.1"
+    "tag": "0.23.4.1",
+    "version": "0.23.4.1"
   },
   "opencode-desktop": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-0ZTNazbMRf2BZ+AAr45EYqOnzjeT47M/2A8VSdwwL8Q=",
-        "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-desktop-linux-x86_64.AppImage"
+        "hash": "sha256-v4D6YtyK75C4apoYkZHQSWbDNrh247uTjisd9bM1+W8=",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-linux-x86_64.AppImage"
       }
     },
-    "tag": "v2.5.1",
-    "version": "2.5.1"
+    "tag": "v2.7.0",
+    "version": "2.7.0"
   },
   "t3code": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-oqwwCLMzUkfsCX0+CdCMr0POcYf9QPRvkw8NTkMTyN4=",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-x86_64.AppImage"
+        "hash": "sha256-djVZzTKDLRtku+Kf7s/ayzAKS8UbGieU4XfEWPHB9ow=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-x86_64.AppImage"
       }
     },
-    "tag": "v0.1.16",
-    "version": "0.1.16"
+    "tag": "v0.1.18",
+    "version": "0.1.18"
   },
   "t3code-nightly": {
     "sources": {
       "x86_64-linux": {
-        "hash": "sha256-3K9qJnYeKtRmrSosfBtO0m6B5G2xVgPRyTioOOGlYOg=",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261215.6253/T3-Code-Nightly-x86_64.AppImage"
+        "hash": "sha256-3k0wSZedaZwnIQOi4iQamDMm/6xmQwWJwgBh38Tcf9I=",
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.19-nightly.20261230.7032/T3-Code-Nightly-x86_64.AppImage"
       }
     },
-    "tag": "v0.1.17-nightly.20261215.6253",
-    "version": "0.1.17-nightly.20261215.6253"
+    "tag": "v0.1.19-nightly.20261230.7032",
+    "version": "0.1.19-nightly.20261230.7032"
   }
 }

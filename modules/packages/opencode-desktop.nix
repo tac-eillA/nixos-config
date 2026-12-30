@@ -16,8 +16,9 @@ else appimageTools.wrapType2 {
     cp -r ${contents}/usr/share/icons "$out/share/"
     desktop="$out/share/applications/ai.opencode.desktop.desktop"
     cp ${contents}/ai.opencode.desktop.desktop "$desktop"
-    substituteInPlace "$desktop" \
-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=${pname} %U'
+    # Route both AppRun and the newer opencode launcher through the desktop wrapper.
+    sed -Ei 's/^Exec=(AppRun --no-sandbox|opencode) (%[uU])$/Exec=${pname} \2/' "$desktop"
+    grep -Eq '^Exec=${pname} %[uU]$' "$desktop"
   '';
   meta = {
     inherit (opencode-desktop.meta) description homepage license;
