@@ -1,0 +1,11 @@
+{
+  "name": "pythia-durable-playground",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node playground.js", "test": "node --test" },
+  "dependencies": {
+    "@earendil-works/chord": "1.11.0",
+    "@earendil-works/pi-ai": "1.11.0",
+    "@earendil-works/pi-durable": "1.11.0"
+  }
+}
